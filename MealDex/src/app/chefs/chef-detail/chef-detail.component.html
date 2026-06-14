@@ -1,0 +1,31 @@
+<a routerLink="/chefs" class="btn btn-link mb-3">← Retour aux chefs</a>
+
+<div *ngIf="chef$ | async as chef; else loading" class="row g-4">
+  <div class="col-md-5">
+    <img [src]="chef.photo" class="img-fluid rounded shadow-sm chef-detail-photo" [alt]="chef.fullName">
+  </div>
+
+  <div class="col-md-7">
+    <div class="d-flex gap-2 mb-3">
+      <a [routerLink]="['/chef', chef.id, 'edit']" class="btn btn-outline-primary btn-sm">✏️ Modifier</a>
+      <button class="btn btn-outline-danger btn-sm" (click)="onChefDeleted(chef.id)">🗑️ Supprimer</button>
+    </div>
+
+    <h1>{{ chef.fullName }}</h1>
+    <p class="lead text-muted">{{ chef.speciality }}</p>
+    <p><span class="badge bg-primary">{{ chef.experienceYears | niveau }}</span></p>
+    <p><strong>Expérience :</strong> {{ chef.experienceYears }} an(s)</p>
+    <p *ngIf="chef.signatureDish"><strong>Plat signature :</strong> {{ chef.signatureDish }}</p>
+
+    <h3 class="mt-4">Biographie</h3>
+    <p class="bio" *ngIf="chef.bio; else noBio">{{ chef.bio }}</p>
+  </div>
+</div>
+
+<ng-template #noBio>
+  <p class="text-muted">Aucune biographie renseignée.</p>
+</ng-template>
+
+<ng-template #loading>
+  <p class="text-muted">Chargement du chef…</p>
+</ng-template>

@@ -1,0 +1,80 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Liste des chefs</h1>
+  <a routerLink="/chef/add" class="btn btn-success">+ Ajouter un chef</a>
+</div>
+
+<div *ngIf="stats$ | async as stats" class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card text-center h-100">
+      <div class="card-body">
+        <p class="text-muted mb-1">Nombre de chefs</p>
+        <h3>{{ stats.total }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center h-100">
+      <div class="card-body">
+        <p class="text-muted mb-1">Expérience moyenne</p>
+        <h3>{{ stats.averageExperience | number:'1.0-1' }} an(s)</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center h-100">
+      <div class="card-body">
+        <p class="text-muted mb-1">Chef le plus expérimenté</p>
+        <h3 class="h5">{{ stats.mostExperienced?.fullName || 'Aucun' }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body row g-3">
+    <div class="col-md-4">
+      <label class="form-label" for="recherche">Recherche par nom</label>
+      <input id="recherche" class="form-control" [(ngModel)]="recherche" placeholder="Ex : Gordon Ramsay">
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label" for="specialite">Spécialité</label>
+      <select id="specialite" class="form-select" [(ngModel)]="specialite">
+        <option value="">Toutes les spécialités</option>
+        <option *ngFor="let s of specialities$ | async" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label" for="triExperience">Tri par expérience</label>
+      <select id="triExperience" class="form-select" [(ngModel)]="triExperience">
+        <option value="desc">Décroissant</option>
+        <option value="asc">Croissant</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="chefs$ | async as chefs; else loading">
+  <div class="row" *ngIf="(chefsTries(chefs) | filtreChefs:recherche:specialite).length > 0; else noChefs">
+    <div class="col-md-4 mb-4" *ngFor="let chef of chefsTries(chefs) | filtreChefs:recherche:specialite">
+      <div class="card h-100 chef-card" (click)="goToChefDetail(chef.id)">
+        <img [src]="chef.photo" class="card-img-top chef-photo" [alt]="chef.fullName">
+        <div class="card-body">
+          <span class="badge bg-primary mb-2">{{ chef.experienceYears | niveau }}</span>
+          <h5 class="card-title">{{ chef.fullName }}</h5>
+          <p class="card-text text-muted mb-1">{{ chef.speciality }}</p>
+          <p class="card-text"><strong>{{ chef.experienceYears }}</strong> an(s) d'expérience</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="text-center text-muted">Chargement des chefs…</p>
+</ng-template>
+
+<ng-template #noChefs>
+  <p class="text-muted">Aucun chef ne correspond à votre recherche.</p>
+</ng-template>

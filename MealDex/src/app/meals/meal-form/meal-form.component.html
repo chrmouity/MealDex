@@ -1,0 +1,50 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 class="mb-3">{{ isEditMode ? 'Modifier la recette' : 'Ajouter une recette' }}</h2>
+  <div  class="mb-3">
+    <label class="form-label" for="title">Nom de la recette:</label>
+    <input class="form-control" id="title" formControlName="title" />
+    <div class="text-danger small" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+      <span *ngIf="form.get('title')?.errors?.['required']">Le nom de la recette est requis.</span>
+      <span *ngIf="form.get('title')?.errors?.['minlength']">Le nom doit comporter au moins 3 caractères.</span>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="thumbnail">Image URL:</label>
+    <input class="form-control" id="thumbnail" formControlName="thumbnail" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="instructions">Instructions:</label>
+    <textarea class="form-control" id="instructions" formControlName="instructions"></textarea>
+    <div class="text-danger small" *ngIf="form.get('instructions')?.touched && form.get('instructions')?.invalid">
+      <span *ngIf="form.get('instructions')?.errors?.['required']">Les instructions sont requises.</span>
+      <span *ngIf="form.get('instructions')?.errors?.['minMots'] as e">Préparation trop courte : {{ e.actuel }} mot(s), il en faut au moins {{ e.requis }}.</span>  
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="preparationTime">Temps de préparation (minutes):</label>
+    <input class="form-control" id="preparationTime" formControlName="preparationTime" type="number" />
+    <div class="text-danger small" *ngIf="form.get('preparationTime')?.touched && form.get('preparationTime')?.invalid">
+      <span *ngIf="form.get('preparationTime')?.errors?.['required']">Le temps de préparation est requis.</span>
+      <span *ngIf="form.get('preparationTime')?.errors?.['tempsInvalide']">Le temps de préparation doit être compris entre 5 et 240 minutes.</span>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Difficulté</label>
+    <select class="form-select" formControlName="difficulty">
+      <option value="">— choisir —</option>
+      <option *ngFor="let d of difficulties">{{ d }}</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Catégorie</label>
+    <select class="form-select" formControlName="category">
+      <option value="">— choisir —</option>
+      <option *ngFor="let c of categories">{{ c }}</option>
+    </select>
+  </div>
+
+  <button class="btn btn-success" type="submit" [disabled]="form.invalid">
+    {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+  </button>
+  <button class="btn btn-link" type="button" (click)="canceled.emit()">Annuler</button>
+</form>

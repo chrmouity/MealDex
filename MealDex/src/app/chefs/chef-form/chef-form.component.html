@@ -1,0 +1,60 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 class="mb-3">{{ isEditMode ? 'Modifier le chef' : 'Ajouter un chef' }}</h2>
+
+  <div class="mb-3">
+    <label class="form-label" for="fullName">Nom complet</label>
+    <input class="form-control" id="fullName" formControlName="fullName">
+    <div class="text-danger small" *ngIf="form.get('fullName')?.touched && form.get('fullName')?.invalid">
+      <span *ngIf="form.get('fullName')?.errors?.['required']">Le nom complet est requis.</span>
+      <span *ngIf="form.get('fullName')?.errors?.['minlength']">Le nom doit contenir au moins 3 caractères.</span>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="photo">Photo URL</label>
+    <input class="form-control" id="photo" formControlName="photo">
+    <div class="text-danger small" *ngIf="form.get('photo')?.touched && form.get('photo')?.invalid">
+      La photo est requise.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="speciality">Spécialité</label>
+    <select class="form-select" id="speciality" formControlName="speciality">
+      <option value="">— choisir —</option>
+      <option *ngFor="let s of specialities" [value]="s">{{ s }}</option>
+      <option value="Cuisine française">Cuisine française</option>
+      <option value="Pâtisserie">Pâtisserie</option>
+      <option value="Cuisine asiatique">Cuisine asiatique</option>
+      <option value="Cuisine italienne">Cuisine italienne</option>
+      <option value="Cuisine végétarienne">Cuisine végétarienne</option>
+    </select>
+    <div class="text-danger small" *ngIf="form.get('speciality')?.touched && form.get('speciality')?.invalid">
+      La spécialité est requise.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="experienceYears">Années d'expérience</label>
+    <input class="form-control" id="experienceYears" type="number" formControlName="experienceYears">
+    <div class="text-danger small" *ngIf="form.get('experienceYears')?.touched && form.get('experienceYears')?.invalid">
+      <span *ngIf="form.get('experienceYears')?.errors?.['required']">L'expérience est requise.</span>
+      <span *ngIf="form.get('experienceYears')?.errors?.['experienceInvalide']">L'expérience doit être un nombre entre 0 et 50.</span>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="signatureDish">Plat signature</label>
+    <input class="form-control" id="signatureDish" formControlName="signatureDish">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="bio">Biographie</label>
+    <textarea class="form-control" id="bio" rows="5" formControlName="bio"></textarea>
+  </div>
+
+  <button class="btn btn-success" type="submit" [disabled]="form.invalid">
+    {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+  </button>
+  <button class="btn btn-link" type="button" (click)="canceled.emit()">Annuler</button>
+</form>
